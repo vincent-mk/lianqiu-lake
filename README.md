@@ -1,5 +1,9 @@
 # Lakebound · 练秋湖
 
+**[在线游玩](https://vincent-mk.github.io/lianqiu-lake/)** · [直达江南水镇](https://vincent-mk.github.io/lianqiu-lake/?tour=jiangnan) · [直达木舟码头](https://vincent-mk.github.io/lianqiu-lake/?tour=boat)
+
+建议使用支持 WebGL 2 的新版桌面 Chrome 或 Edge。网页版为单人模式，进度保存在当前浏览器中。进入园区后按 J 打开任务列表。
+
 ![清晨俯瞰练秋湖园区，双拱桥横跨水面，沿岸是步道和办公楼](docs/lianqiu-aerial.jpg)
 
 Lakebound 是一款在桌面浏览器里运行的三维探索游戏，场景取材于上海的华为练秋湖研发中心（Huawei Lianqiu Lake R&D Center）。从双拱桥出发，搭红色小火车去江南水镇，沿着水巷散步，或是在码头登上木舟，自己划到湖心。
