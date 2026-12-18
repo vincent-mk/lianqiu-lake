@@ -15,6 +15,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +28,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/public
+      # Branch-based Pages also publishes the repository root on each push.
+      # Let that deployment finish first so it cannot replace the game.
+      - name: Wait for the default Pages deployment if enabled
+        if: github.event_name == 'push'
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          source=$(gh api "$repo/pages" --jq '.build_type')
+          if [[ "$source" != legacy ]]; then exit 0; fi
+          runs="$repo/actions/runs?head_sha=$GITHUB_SHA&event=dynamic"
+          until gh api "$runs" --jq '.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment") | .status' | grep -qx completed; do
+            sleep 5
+          done
 
   deploy:
     needs: build
